@@ -41,6 +41,7 @@ mod scala;
 mod solidity;
 mod swift;
 mod yaml;
+mod zig;
 
 use ast_grep_core::matcher::{Pattern, PatternBuilder, PatternError};
 pub use html::Html;
@@ -250,6 +251,10 @@ impl_lang!(Tsx, language_tsx);
 impl_lang!(TypeScript, language_typescript);
 impl_lang!(Dart, language_dart);
 impl_lang!(Yaml, language_yaml);
+// Zig identifiers follow [A-Za-z_][A-Za-z0-9_]*
+// https://ziglang.org/documentation/master/#Identifiers
+impl_lang_expando!(Zig, language_zig, '_');
+// See ripgrep for extensions
 // See ripgrep for extensions
 // https://github.com/BurntSushi/ripgrep/blob/master/crates/ignore/src/default_types.rs
 
@@ -283,6 +288,7 @@ pub enum SupportLang {
   Tsx,
   TypeScript,
   Yaml,
+  Zig,
 }
 
 impl SupportLang {
@@ -290,7 +296,7 @@ impl SupportLang {
     use SupportLang::*;
     &[
       Bash, C, Cpp, CSharp, Css, Dart, Elixir, Go, Haskell, Hcl, Html, Java, JavaScript, Json,
-      Kotlin, Lua, Nix, Php, Python, Ruby, Rust, Scala, Solidity, Swift, Tsx, TypeScript, Yaml,
+      Kotlin, Lua, Nix, Php, Python, Ruby, Rust, Scala, Solidity, Swift, Tsx, TypeScript, Yaml, Zig,
     ]
   }
 
@@ -398,6 +404,7 @@ impl_aliases! {
   TypeScript => &["ts", "typescript"],
   Tsx => &["tsx"],
   Yaml => &["yaml", "yml"],
+  Zig => &["zig"],
 }
 
 /// Implements the language names and aliases.
@@ -446,6 +453,7 @@ macro_rules! execute_lang_method {
       S::Tsx => Tsx.$method($($pname,)*),
       S::TypeScript => TypeScript.$method($($pname,)*),
       S::Yaml => Yaml.$method($($pname,)*),
+      S::Zig => Zig.$method($($pname,)*),
     }
   }
 }
@@ -519,6 +527,7 @@ fn extensions(lang: SupportLang) -> &'static [&'static str] {
     TypeScript => &["ts", "cts", "mts"],
     Tsx => &["tsx"],
     Yaml => &["yaml", "yml"],
+    Zig => &["zig"],
   }
 }
 
